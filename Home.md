@@ -1,0 +1,44 @@
+**Installation Steps**
+
+1. System Update
+
+`sudo apt-get update`
+
+2. Language settings
+    `export LC_CTYPE=en_US.UTF-8`
+    `export LC_ALL=en_US.UTF-8`
+    `export LANGUAGE=en_US.UTF-8`
+    `export LANG=en_US.UTF-8`
+    `locale-gen en_US.UTF-8`
+    `dpkg-reconfigure locales`
+3. Git Setup 
+    `sudo apt-get install git`
+    `git config --global user.name "Can Adıyaman"`
+    `git config --global user.email 123@mail.com`
+4. Download Project ( _You can create special folder for the project with `mkdir project` code_ ) 
+  `git clone https://github.com/canadiyaman/blog.git`
+
+5. Ubuntu Packages
+  `sudo apt-get install $(grep -vE "^\s*#" req.apt  | tr "\n" " ")`
+
+6. Redis Setup
+  `sudo apt-get install build-essential tcl`
+  `cd /tmp` ( _We are installing the source codes on the /tmp folder because we don't need that codes after de installation_ )
+  `curl -O http://download.redis.io/redis-stable.tar.gz`
+  `tar xzvf redis-stable.tar.gz`
+  `cd redis-stable`
+  `make`
+  `make test`
+  `sudo make install`
+  `cd utils`
+  `sudo ./install_server.sh`
+   _For the test use_ `redis-cli ping` _code and if you get a "PONG" answer, everything is cool_
+  `sudo update-rc.d redis_6379 defaults`
+7. Virtual Environment Setup
+
+  `sudo pip install virtualenvwrapper`
+  
+
+7. 
+  
+
