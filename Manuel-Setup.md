@@ -66,3 +66,13 @@
 
 **10. Copy The Static Files On The Project**
   * `./manage.py collectstatic`
+
+**11.Database Settings**
+  * `sudo -i -u postgres`
+  * `CREATE DATABASE databse_name;`
+  * `CREATE USER user_name WITH PASSWORD 'password';`
+  * `ALTER ROLE user_name CREATEROLE SUPERUSER;`
+  * `ALTER ROLE user_name CREATEROLE LOGIN;`
+  * `GRANT ALL PRIVILEGES ON database_name TO user_name;`
+  * `\q`
+  * `./manage.py migrate`
