@@ -12,18 +12,18 @@
  * `locale-gen en_US.UTF-8`
  * `dpkg-reconfigure locales`
 
-**3. Git Setup **
+**3. Git Setup**
   * `sudo apt-get install git`
   * `git config --global user.name "Can Adıyaman"`
   * `git config --global user.email 123@mail.com`
 
-**4. Download Project ( _You can create special folder for the project with `mkdir project` code_ ) **
+**4. Download Project ( _You can create special folder for the project with `mkdir project` code_ )**
   * `git clone https://github.com/canadiyaman/blog.git`
 
-**5. Ubuntu Packages **
+**5. Ubuntu Packages**
   * `sudo apt-get install $(grep -vE "^\s*#" req.apt  | tr "\n" " ")`
 
-**6. Redis Setup **
+**6. Redis Setup**
   * `sudo apt-get install build-essential tcl`
   * `cd /tmp` ( _We are installing the source codes on the /tmp folder because we don't need that codes after de installation_ )
   * `curl -O http://download.redis.io/redis-stable.tar.gz`
@@ -39,5 +39,29 @@
 
 **7. Virtual Environment Setup**
   * `sudo pip install virtualenvwrapper`
-  *   
+  * `source ~/.bashrc`
+  * `nano ~/.bashrc`
+    ```
+      export WORKON_HOME=$HOME/.virtualenvs 
+      source /usr/local/bin/virtualenvwrapper.sh
+    ``` 
+  * ( _After added these codes on the .bashrc file save and exit with CTRL + X - SHIFT + Y shortcuts_ )
+  * `source ~/.bashrc`
+  * `mkvirtualenv --python=python3 blog`
+  * `nano ~/.virtualenvs/blog/bin/postactivate`
+     ```
+     export DJANGO_SETTINGS_MODULE="blog.settings"
+     ``` 
+  * ( _Add these code and exit with CTRL + X - SHIFT + Y shortcuts:_ ) 
+  * `deactivate`
+  * `workon blog`
 
+**8. Project Packages Setup**
+  * `pip install -r req.txt`
+
+**9. Prepare ".Env" File**
+  * `sudo cp .envfile .env`
+  * `sudo nano .env`
+  * ( _You should set this file to your server settings_ )
+**10. Copy The Static Files On The Project**
+  * `./manage.py collectstatic`
