@@ -63,5 +63,6 @@
   * `sudo cp .envfile .env`
   * `sudo nano .env`
   * ( _You should set this file to your server settings_ )
+
 **10. Copy The Static Files On The Project**
   * `./manage.py collectstatic`
